@@ -47,11 +47,11 @@ Rem This section requires a specific version/location for the JDK
 echo msgbox "Problem detected running JAVA.EXE" + CHR(13) + "64-bit requirements" + CHR(13) + "-----------------------" + CHR(13) + "Install Java 8" + CHR(13) + "Install JDK1.8 (optional)",0,"FICS Volume and Biomass Compiler" > %tmp%\biosum_err_msg.vbs
 IF "%SHOWMSG%"=="Y" wscript %tmp%\biosum_err_msg.vbs
 del %tmp%\biosum_err_msg.vbs
-echo Problem detected running JAVA.EXE\r\n64-bit requirements\r\n-----------------------\r\nInstall JDK1.8 (optional)>"%APPDATA%"\FIABiosum\fcs_error_msg.txt
+echo Problem detected running JAVA.EXE\r\n64-bit requirements\r\n-----------------------\r\nInstall JDK1.8 (optional)>"%APPDATA%"\FIABiosum\tvbc_error_msg.txt
 GOTO exit
 
 :errunk
-SET /P ERRMSG=<"%APPDATA%"/FIABiosum/FCS_ERROR_MSG.TXT
+SET /P ERRMSG=<"%APPDATA%"/FIABiosum/TVBC_ERROR_MSG.TXT
 echo msgbox "%ERRMSG%",0,"FIA-TVBC Volume and Biomass Compiler" > %tmp%\biosum_err_msg.vbs
 IF "%SHOWMSG%"=="Y" wscript %tmp%\biosum_err_msg.vbs
 del %tmp%\biosum_err_msg.vbs
@@ -65,3 +65,4 @@ del %tmp%\biosum_msg.vbs
 :exit
 IF "%SHOWMSG%"=="" EXIT
 IF "%SHOWMSG%"=="N" EXIT
+IF "%SHOWMSG%"=="Y" EXIT
